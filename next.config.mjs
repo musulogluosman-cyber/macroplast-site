@@ -3,12 +3,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  experimental: {
-    serverActions: {
-      // Teklif formuna eklenen teknik çizim (en fazla 3 MB) için
-      bodySizeLimit: '4mb',
-    },
-  },
   async redirects() {
     return [
       {

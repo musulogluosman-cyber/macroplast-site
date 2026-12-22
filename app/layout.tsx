@@ -1,6 +1,6 @@
-import { LanguageProvider } from './LanguageContext'
 import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
+import { SITE_URL } from '@/lib/site-data'
 import './globals.css'
 
 const plexSans = IBM_Plex_Sans({
@@ -18,20 +18,9 @@ const plexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Macroplast Hazar | PTFE Conta ve Endüstriyel Sızdırmazlık Çözümleri',
-  description:
-    'Yüksek sıcaklık, kimyasal direnç ve aşırı basınç gerektiren tesisler için %100 saf PTFE (Teflon) flanş contaları, burçlar ve özel sızdırmazlık çözümleri.',
-  keywords: [
-    'PTFE conta',
-    'Teflon conta',
-    'flanş contası',
-    'PTFE burç',
-    'torna imalatı',
-    'endüstriyel sızdırmazlık',
-  ],
-  icons: {
-    icon: '/icon.png',
-  },
+  metadataBase: new URL(SITE_URL),
+  title: 'Macroplast Hazar',
+  icons: { icon: '/icon.png', apple: '/apple-icon.png' },
 }
 
 export const viewport: Viewport = {
@@ -46,11 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr" className={`${plexSans.variable} ${plexMono.variable}`}>
-      <body className="antialiased">
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   )
 }

@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { ArrowRight, Thermometer, ScanLine, Timer } from 'lucide-react'
-import { useLanguage } from '../../app/LanguageContext'
+import { useLanguage } from '@/app/LanguageContext'
 
 export function Hero() {
   const { t } = useLanguage()
@@ -10,18 +10,18 @@ export function Hero() {
   const badges = [
     { 
       icon: Thermometer, 
-      title: t('hero.badge1.title') || 'Yüksek Sıcaklık Dayanımı', 
-      detail: t('hero.badge1.detail') || '-200°C / +260°C' 
+      title: t('hero.badge1.title'), 
+      detail: t('hero.badge1.detail') 
     },
     { 
       icon: ScanLine, 
-      title: t('hero.badge2.title') || 'Tornada Hassas İmalat', 
-      detail: t('hero.badge2.detail') || '±0,1 mm tolerans' 
+      title: t('hero.badge2.title'), 
+      detail: t('hero.badge2.detail') 
     },
     { 
       icon: Timer, 
-      title: t('hero.badge3.title') || 'Hızlı Termin & Kalite Güvencesi', 
-      detail: t('hero.badge3.detail') || 'Lot bazlı izlenebilirlik' 
+      title: t('hero.badge3.title'), 
+      detail: t('hero.badge3.detail') 
     },
   ]
 
@@ -35,29 +35,29 @@ export function Hero() {
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-navy-foreground/15 bg-navy-foreground/5 px-3 py-1 font-mono text-xs uppercase tracking-widest text-amber-accent">
             <span className="size-1.5 rounded-full bg-amber-accent" aria-hidden="true" />
-            {t('hero.tagline') || 'PTFE Sızdırmazlık Uzmanı'}
+            {t('hero.tagline')}
           </p>
           <h1 className="text-balance text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-            {t('hero.title_prefix') || 'Endüstriyel Sızdırmazlıkta'}{' '}
-            <span className="text-amber-accent">{t('hero.title_highlight') || 'Üstün Mühendislik'}</span>{' '}
-            {t('hero.title_suffix') || 've Güven'}
+            {t('hero.title_prefix')}{' '}
+            <span className="text-amber-accent">{t('hero.title_highlight')}</span>{' '}
+            {t('hero.title_suffix')}
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-navy-foreground/75">
-            {t('hero.description') || 'Yüksek sıcaklık, kimyasal direnç ve aşırı basınç gerektiren endüstriyel tesisler için %100 saf PTFE conta çözümleri üretiyoruz.'}
+            {t('hero.description')}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href="#urunler"
               className="group inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/20 transition-colors hover:bg-amber-accent"
             >
-              {t('hero.btn_catalog') || 'Ürün Kataloğunu İncele'}
+              {t('hero.btn_catalog')}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
             <a
               href="#iletisim"
               className="inline-flex items-center justify-center rounded-md border border-navy-foreground/30 px-6 py-3.5 text-sm font-semibold text-navy-foreground transition-colors hover:border-navy-foreground/60 hover:bg-navy-foreground/5"
             >
-              {t('hero.btn_consulting') || 'Teknik Danışmanlık Alın'}
+              {t('hero.btn_consulting')}
             </a>
           </div>
         </div>
@@ -65,8 +65,8 @@ export function Hero() {
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-navy-foreground/10 shadow-2xl shadow-black/40">
             <Image
-              src="/images/hero-ptfe.png"
-              alt="Çelik yüzey üzerinde istiflenmiş beyaz PTFE flanş contaları"
+              src="/images/hero-ptfe.webp"
+              alt={t('hero.image_alt')}
               fill
               priority
               sizes="(min-width: 1024px) 50vw, 100vw"
@@ -75,10 +75,10 @@ export function Hero() {
           </div>
           <div className="absolute -bottom-6 left-4 rounded-lg border border-navy-foreground/15 bg-navy/80 px-4 py-3 backdrop-blur-md sm:left-6">
             <p className="font-mono text-[0.7rem] uppercase tracking-widest text-navy-foreground/60">
-              {t('hero.material_label') || 'Malzeme'}
+              {t('hero.material_label')}
             </p>
             <p className="text-sm font-semibold">
-              {t('hero.material_value') || '%100 Saf PTFE'}
+              {t('hero.material_value')}
             </p>
           </div>
         </div>

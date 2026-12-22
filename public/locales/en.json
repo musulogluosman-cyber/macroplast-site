@@ -4,17 +4,20 @@
     "about": "About Us",
     "products": "Products",
     "services": "Engineering & Manufacturing",
-    "contact": "Contact Us"
+    "contact": "Contact Us",
+    "material": "About PTFE",
+    "menu": "Main menu",
+    "open": "Open menu",
+    "close": "Close menu",
+    "language": "Language"
   },
   "hero": {
     "tagline": "PTFE Sealing Expert",
-    "title": "Superior Engineering & Reliability in Industrial Sealing",
-    "title_prefix": "Superior Engineering",
-    "title_highlight": "and Trust",
+    "title_prefix": "Superior",
+    "title_highlight": "Engineering and Trust",
     "title_suffix": "in Industrial Sealing",
-    "subtitle": "We manufacture 100% pure PTFE gasket solutions for industrial plants requiring high temperature, chemical resistance, and extreme pressure.",
     "description": "We manufacture 100% virgin PTFE gasket solutions for industrial facilities requiring high temperature, chemical resistance, and extreme pressure.",
-    "btn_catalog": "View Product Catalog",
+    "btn_catalog": "View Products",
     "btn_consulting": "Get Technical Advisory",
     "btn_quote": "Get a Quote",
     "material_label": "Material",
@@ -30,18 +33,8 @@
     "badge3": {
       "title": "Fast Lead Time & Quality Assurance",
       "detail": "Lot-based traceability"
-    }
-  },
-  "stats": {
-    "experience": "25+ Years Industry Experience",
-    "sizes": "1,500+ Standard & Custom Sizes",
-    "delivery": "99.8% On-Time Delivery Rate",
-    "sectors": "40+ Served Industries"
-  },
-  "features": {
-    "temp": "High Temperature Resistance (-200°C / +260°C)",
-    "tolerances": "Precision Lathe Manufacturing (±0.1 mm tolerance)",
-    "traceability": "Fast Delivery & Lot-Based Traceability"
+    },
+    "image_alt": "Stacked white PTFE flange gaskets on a steel surface"
   },
   "about": {
     "badge": "About Us",
@@ -49,9 +42,7 @@
     "description": "Macroplast Hazar is an engineering and manufacturing company producing high-performance PTFE (Teflon) gaskets, bushings, and custom sealing elements. We manufacture with measurable quality for the safety of facilities operating under aggressive chemicals, high temperature, and pressure.",
     "stats": {
       "experience": "Years of industry experience",
-      "sizes": "Standard & custom sizes",
-      "delivery": "On-time delivery rate",
-      "sectors": "Sectors served"
+      "sizes": "Standard & custom sizes"
     },
     "pillar1": {
       "title": "In-House Manufacturing",
@@ -64,23 +55,25 @@
     "pillar3": {
       "title": "Broad Industry Network",
       "text": "Chemical, petrochemical, food, pharmaceutical, energy, and water treatment plants."
-    }
+    },
+    "v_sizes": "1,500+"
   },
   "products": {
     "badge": "Products",
     "title": "Our Main Product Lines",
     "description": "From standard catalog sizes to custom manufacturing, the right PTFE solution for every application.",
-    "custom_link": "Can't find the size you need? Request custom manufacturing →",
-    "p1_title": "PTFE Flange Gaskets for Acid & Steam Lines",
-    "p1_desc": "PTFE flange gaskets providing complete sealing for harsh acid and high-pressure steam lines.",
-    "p2_title": "PTFE Bushings & Custom Machined Parts",
-    "p2_desc": "Custom CNC machining and PTFE bushings according to customer technical drawings.",
-    "p3_title": "Sanitary & Plumbing Gaskets",
-    "p3_desc": "Hygienic sealing solutions approved for food and drinking water applications."
+    "custom_link": "Can't find the size you need? Request custom manufacturing →"
   },
   "product": {
     "btn_specs": "Technical Details",
-    "btn_quote": "Request Quote"
+    "btn_quote": "Request Quote",
+    "btn_page": "View Details",
+    "specs": "Technical Specifications",
+    "uses": "Applications",
+    "info": "What We Need to Quote",
+    "info_note": "Include these details in the form and we can prepare your quote faster.",
+    "others": "Other Products",
+    "back": "All products"
   },
   "engineering": {
     "badge": "Engineering & Quality",
@@ -99,15 +92,7 @@
     "step2": "Material Selection",
     "step3": "Prototype",
     "step4": "Sample Approval",
-    "step5": "Mass Production",
-    "quality_note": "Our quality management system is operated in compliance with ISO 9001 standards."
-  },
-  "process": {
-    "title": "From Technical Drawing to Mass Production",
-    "step1_title": "01. Rapid Prototyping",
-    "step1_desc": "Fast sample production from custom dimensions and technical drawings; direct compatibility with DWG, DXF, and STEP files.",
-    "step2_title": "02. Precision Lathe Machining",
-    "step2_desc": "Repeatable, burr-free, tight-tolerance component production from PTFE rods and tubes."
+    "step5": "Mass Production"
   },
   "contact": {
     "badge": "Quote & Contact",
@@ -118,14 +103,15 @@
     "hours": "Working Hours",
     "address": "Address",
     "info_title": "Contact Information",
-    "urgent_note": "For urgent breakdowns and stoppages, you can call us directly to request priority production."
+    "urgent_note": "For urgent breakdowns and stoppages, you can call us directly to request priority production.",
+    "map": "Open in maps"
   },
   "rfq": {
     "success_title": "Your request has been sent",
     "name": "Full Name",
     "name_placeholder": "Your Full Name",
     "company": "Company Name",
-    "company_placeholder": "Company Title",
+    "company_placeholder": "Your Company",
     "email": "Email",
     "email_placeholder": "example@company.com",
     "phone": "Phone",
@@ -134,16 +120,20 @@
     "message": "Message / Technical Drawing Note",
     "message_placeholder": "Dimensions (DN, inner/outer diameter, thickness), quantity, operating temperature, pressure and fluid info...",
     "privacy_note": "Your information is used solely for quote preparation.",
-    "submit_btn": "Request a Quote"
+    "submit_btn": "Request a Quote",
+    "file": "Technical Drawing (optional)",
+    "file_hint": "PDF, DWG, DXF, STEP, JPG or PNG, 3 MB maximum",
+    "kvkk_link": "Privacy Notice",
+    "fallback_btn": "Send by email",
+    "phone_placeholder": "+90 5XX XXX XX XX"
   },
   "footer": {
     "description": "High-performance PTFE gaskets, bushings, and custom sealing solutions.",
     "quick_links": "Quick Links",
     "products": "Products",
-    "quality_contact": "Quality & Contact",
-    "iso": "ISO 9001 Quality Management System",
+    "quality_contact": "Contact",
     "rights": "© 2026 Macroplast Hazar. All rights reserved.",
     "privacy": "Privacy Policy",
-    "kvkk": "KVKK Clarification Text"
+    "kvkk": "KVKK Notice (Turkish)"
   }
 }

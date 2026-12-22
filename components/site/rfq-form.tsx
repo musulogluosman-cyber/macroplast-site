@@ -1,22 +1,33 @@
 'use client'
 
 import { startTransition, useActionState, useEffect, useState } from 'react'
-import { CheckCircle2, Loader2, Send } from 'lucide-react'
-import { submitRfq, type RfqState } from '@/app/actions'
-import { productGroups, RFQ_SELECT_EVENT } from '@/lib/site-data'
+import Link from 'next/link'
+import { CheckCircle2, Loader2, Mail, Send } from 'lucide-react'
+import { useLanguage } from '@/app/LanguageContext'
+import {
+  contactInfo,
+  FILE_EXTENSIONS,
+  MAX_FILE_BYTES,
+  paths,
+  productGroupLabels,
+  productGroups,
+  RFQ_SELECT_EVENT,
+  type ProductGroup,
+} from '@/lib/site-data'
+import type { RfqState } from '@/lib/rfq'
 import { cn } from '@/lib/utils'
-import { useLanguage } from '../../app/LanguageContext'
 
 const initialState: RfqState = { status: 'idle' }
 
 const inputClass =
-  'w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-3 focus:ring-primary/15 aria-[invalid=true]:border-destructive'
+  'w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-base sm:text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-3 focus:ring-primary/15 aria-[invalid=true]:border-destructive'
 
 function Field({
   id,
   label,
   required,
   error,
+  hint,
   className,
   children,
 }: {
@@ -24,6 +35,7 @@ function Field({
   label: string
   required?: boolean
   error?: string
+  hint?: string
   className?: string
   children: React.ReactNode
 }) {
@@ -32,12 +44,13 @@ function Field({
       <label htmlFor={id} className="text-sm font-medium">
         {label}
         {required && (
-          <span className="text-accent" aria-hidden="true">
+          <span className="text-destructive" aria-hidden="true">
             {' *'}
           </span>
         )}
       </label>
       {children}
+      {hint && !error && <p className="text-xs text-muted-foreground">{hint}</p>}
       {error && (
         <p id={`${id}-error`} className="text-xs text-destructive">
           {error}
@@ -47,10 +60,34 @@ function Field({
   )
 }
 
-export function RfqForm() {
-  const [state, formAction, pending] = useActionState(submitRfq, initialState)
-  const [product, setProduct] = useState('')
+function buildMailto(data: FormData, product: string) {
+  const value = (key: string) => String(data.get(key) ?? '').trim()
+  const body = [value('name'), value('company'), value('phone'), product, '', value('message')].join('\n')
+  const subject = `Teklif talebi: ${value('company')}`
+  return `mailto:${contactInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+export function RfqForm({ defaultProduct }: { defaultProduct?: ProductGroup }) {
   const { lang, t } = useLanguage()
+  const [product, setProduct] = useState<string>(defaultProduct ?? '')
+  const [fileError, setFileError] = useState(false)
+  const [mailto, setMailto] = useState('')
+
+  const [state, formAction, pending] = useActionState(async (_prev: RfqState, data: FormData): Promise<RfqState> => {
+    try {
+      const res = await fetch('/api/teklif', { method: 'POST', body: data })
+      return (await res.json()) as RfqState
+    } catch {
+      return {
+        status: 'error',
+        failed: true,
+        message:
+          lang === 'en'
+            ? `Your request could not be sent. Please send it by email or call us at ${contactInfo.phone}.`
+            : `Talebiniz iletilemedi. Lütfen e-posta ile gönderin ya da ${contactInfo.phone} numarasından bizi arayın.`,
+      }
+    }
+  }, initialState)
 
   useEffect(() => {
     const onSelect = (e: Event) => setProduct((e as CustomEvent<string>).detail)
@@ -64,9 +101,7 @@ export function RfqForm() {
         <span className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
           <CheckCircle2 className="size-7" aria-hidden="true" />
         </span>
-        <h3 className="mt-5 text-xl font-semibold">
-          {t('rfq.success_title') || (lang === 'en' ? 'Your request has been sent' : 'Talebiniz iletildi')}
-        </h3>
+        <h3 className="mt-5 text-xl font-semibold">{t('rfq.success_title')}</h3>
         <p className="mt-2 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground">{state.message}</p>
       </div>
     )
@@ -81,108 +116,158 @@ export function RfqForm() {
       className="grid gap-5 sm:grid-cols-2"
       onSubmit={(ev) => {
         ev.preventDefault()
+        if (fileError) return
         const data = new FormData(ev.currentTarget)
+        setMailto(buildMailto(data, productGroupLabels[lang][product as ProductGroup] ?? ''))
         startTransition(() => formAction(data))
       }}
     >
-      <Field id="name" label={t('rfq.name') || (lang === 'en' ? 'Full Name' : 'Ad Soyad')} required error={e.name}>
-        <input 
-          id="name" 
-          name="name" 
-          autoComplete="name" 
-          required 
-          className={inputClass} 
-          placeholder={t('rfq.name_placeholder') || (lang === 'en' ? 'Your Full Name' : 'Adınız Soyadınız')} 
-          {...describe('name')} 
+      <input type="hidden" name="lang" value={lang} />
+      <div className="hidden" aria-hidden="true">
+        <input name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <Field id="name" label={t('rfq.name')} required error={e.name}>
+        <input
+          id="name"
+          name="name"
+          autoComplete="name"
+          required
+          className={inputClass}
+          placeholder={t('rfq.name_placeholder')}
+          {...describe('name')}
         />
       </Field>
 
-      <Field id="company" label={t('rfq.company') || (lang === 'en' ? 'Company Name' : 'Şirket Adı')} required error={e.company}>
-        <input 
-          id="company" 
-          name="company" 
-          autoComplete="organization" 
-          required 
-          className={inputClass} 
-          placeholder={t('rfq.company_placeholder') || (lang === 'en' ? 'Company Title' : 'Firma Ünvanı')} 
-          {...describe('company')} 
+      <Field id="company" label={t('rfq.company')} required error={e.company}>
+        <input
+          id="company"
+          name="company"
+          autoComplete="organization"
+          required
+          className={inputClass}
+          placeholder={t('rfq.company_placeholder')}
+          {...describe('company')}
         />
       </Field>
 
-      <Field id="email" label={t('rfq.email') || (lang === 'en' ? 'Email' : 'E-posta')} required error={e.email}>
-        <input 
-          id="email" 
-          name="email" 
-          type="email" 
-          autoComplete="email" 
-          required 
-          className={inputClass} 
-          placeholder={t('rfq.email_placeholder') || 'ornek@firma.com.tr'} 
-          {...describe('email')} 
+      <Field id="email" label={t('rfq.email')} required error={e.email}>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          className={inputClass}
+          placeholder={t('rfq.email_placeholder')}
+          {...describe('email')}
         />
       </Field>
 
-      <Field id="phone" label={t('rfq.phone') || (lang === 'en' ? 'Phone' : 'Telefon')} error={e.phone}>
-        <input 
-          id="phone" 
-          name="phone" 
-          type="tel" 
-          autoComplete="tel" 
-          className={inputClass} 
-          placeholder="+90 5XX XXX XX XX" 
-          {...describe('phone')} 
+      <Field id="phone" label={t('rfq.phone')} error={e.phone}>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          className={inputClass}
+          placeholder={t('rfq.phone_placeholder')}
+          {...describe('phone')}
         />
       </Field>
 
-      <Field id="product" label={t('rfq.product_group') || (lang === 'en' ? 'Product Group of Interest' : 'İlgilenilen Ürün Grubu')} required error={e.product} className="sm:col-span-2">
+      <Field id="product" label={t('rfq.product_group')} required error={e.product} className="sm:col-span-2">
         <select
           id="product"
           name="product"
           required
           value={product}
           onChange={(ev) => setProduct(ev.target.value)}
-          className={cn(inputClass, 'appearance-none bg-[url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2020%2020%27%20fill%3D%27%2364748b%27%3E%3Cpath%20d%3D%27M5.5%207.5l4.5%204.5%204.5-4.5%27%20stroke%3D%27%2364748b%27%20stroke-width%3D%271.5%27%20fill%3D%27none%27/%3E%3C/svg%3E")] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat pr-10')}
+          className={inputClass}
           {...describe('product')}
         >
           <option value="" disabled>
-            {t('rfq.select_product') || (lang === 'en' ? 'Select a product group' : 'Ürün grubu seçin')}
+            {t('rfq.select_product')}
           </option>
           {productGroups.map((g) => (
             <option key={g} value={g}>
-              {g}
+              {productGroupLabels[lang][g]}
             </option>
           ))}
         </select>
       </Field>
 
-      <Field id="message" label={t('rfq.message') || (lang === 'en' ? 'Message / Technical Drawing Note' : 'Mesaj / Teknik Çizim Notu')} required error={e.message} className="sm:col-span-2">
+      <Field id="message" label={t('rfq.message')} required error={e.message} className="sm:col-span-2">
         <textarea
           id="message"
           name="message"
           rows={5}
           required
           className={cn(inputClass, 'resize-y')}
-          placeholder={t('rfq.message_placeholder') || (lang === 'en' ? 'Dimensions (DN, inner/outer diameter, thickness), quantity, operating temperature, pressure and fluid info...' : 'Ölçüler (DN, iç/dış çap, kalınlık), adet, çalışma sıcaklığı, basınç ve akışkan bilgisi...')}
+          placeholder={t('rfq.message_placeholder')}
           {...describe('message')}
         />
       </Field>
 
-      <div className="flex flex-col-reverse gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted-foreground" aria-live="polite">
-          {state.status === 'error' ? (
-            <span className="text-destructive">{state.message}</span>
-          ) : (
-            t('rfq.privacy_note') || (lang === 'en' ? 'Your information is used solely for quote preparation.' : 'Bilgileriniz yalnızca teklif hazırlamak için kullanılır.')
+      <Field
+        id="file"
+        label={t('rfq.file')}
+        hint={t('rfq.file_hint')}
+        error={e.file ?? (fileError ? t('rfq.file_hint') : undefined)}
+        className="sm:col-span-2"
+      >
+        <input
+          id="file"
+          name="file"
+          type="file"
+          accept={FILE_EXTENSIONS.map((x) => `.${x}`).join(',')}
+          onChange={(ev) => {
+            const f = ev.target.files?.[0]
+            const ext = f?.name.split('.').pop()?.toLowerCase() ?? ''
+            setFileError(!!f && (f.size > MAX_FILE_BYTES || !FILE_EXTENSIONS.includes(ext)))
+          }}
+          className={cn(
+            inputClass,
+            'file:mr-3 file:rounded file:border-0 file:bg-secondary file:px-3 file:py-1 file:text-sm file:font-medium',
           )}
-        </p>
-        <button
-          type="submit"
-          disabled={pending}
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-navy disabled:opacity-70"
-        >
-          {pending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
-          {t('rfq.submit_btn') || (lang === 'en' ? 'Request a Quote' : 'Teklif Talep Et')}
-        </button>
+          {...(fileError || e.file ? { 'aria-invalid': true, 'aria-describedby': 'file-error' } : {})}
+        />
+      </Field>
+
+      <div className="flex flex-col gap-4 sm:col-span-2">
+        <div aria-live="polite">
+          {state.status === 'error' && !pending && (
+            <div className="rounded-md border border-destructive/30 bg-destructive/5 p-4 text-sm">
+              <p>{state.message}</p>
+              {state.failed && (
+                <a href={mailto} className="mt-3 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4">
+                  <Mail className="size-4" aria-hidden="true" />
+                  {t('rfq.fallback_btn')}
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {t('rfq.privacy_note')}{' '}
+            <Link href={lang === 'en' ? paths.en.privacy : paths.tr.kvkk} className="underline underline-offset-2 hover:text-foreground">
+              {t('rfq.kvkk_link')}
+            </Link>
+          </p>
+          <button
+            type="submit"
+            disabled={pending}
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-navy disabled:opacity-70"
+          >
+            {pending ? (
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Send className="size-4" aria-hidden="true" />
+            )}
+            {t('rfq.submit_btn')}
+          </button>
+        </div>
       </div>
     </form>
   )

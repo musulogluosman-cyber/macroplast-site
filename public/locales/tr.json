@@ -4,17 +4,20 @@
     "about": "Hakkımızda",
     "products": "Ürünlerimiz",
     "services": "Mühendislik & İmalat",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "material": "PTFE Bilgisi",
+    "menu": "Ana menü",
+    "open": "Menüyü aç",
+    "close": "Menüyü kapat",
+    "language": "Dil"
   },
   "hero": {
     "tagline": "PTFE Sızdırmazlık Uzmanı",
-    "title": "Endüstriyel Sızdırmazlıkta Üstün Mühendislik ve Güven",
     "title_prefix": "Endüstriyel Sızdırmazlıkta",
     "title_highlight": "Üstün Mühendislik",
     "title_suffix": "ve Güven",
-    "subtitle": "Yüksek sıcaklık, kimyasal direnç ve aşırı basınç gerektiren endüstriyel tesisler için %100 saf PTFE conta çözümleri üretiyoruz.",
     "description": "Yüksek sıcaklık, kimyasal direnç ve aşırı basınç gerektiren endüstriyel tesisler için %100 saf PTFE conta çözümleri üretiyoruz.",
-    "btn_catalog": "Ürün Kataloğunu İncele",
+    "btn_catalog": "Ürünleri İncele",
     "btn_consulting": "Teknik Danışmanlık Alın",
     "btn_quote": "Teklif Alın",
     "material_label": "Malzeme",
@@ -30,18 +33,8 @@
     "badge3": {
       "title": "Hızlı Termin & Kalite Güvencesi",
       "detail": "Lot bazlı izlenebilirlik"
-    }
-  },
-  "stats": {
-    "experience": "25+ Yıllık Sektör Deneyimi",
-    "sizes": "1.500+ Standart & Özel Ölçü",
-    "delivery": "%99,8 Zamanında Teslimat",
-    "sectors": "40+ Hizmet Verilen Sektör"
-  },
-  "features": {
-    "temp": "Yüksek Sıcaklık Dayanımı (-200°C / +260°C)",
-    "tolerances": "Tornada Hassas İmalat (±0,1 mm tolerans)",
-    "traceability": "Hızlı Termin & Lot Bazlı İzlenebilirlik"
+    },
+    "image_alt": "Çelik yüzey üzerinde istiflenmiş beyaz PTFE flanş contaları"
   },
   "about": {
     "badge": "Hakkımızda",
@@ -49,9 +42,7 @@
     "description": "Macroplast Hazar, yüksek performanslı PTFE (Teflon) contalar, burçlar ve özel sızdırmazlık elemanları üreten bir mühendislik ve imalat firmasıdır. Agresif kimyasallar, yüksek sıcaklık ve basınç altında çalışan tesislerin güvenliği için ölçülebilir kaliteyle üretiyoruz.",
     "stats": {
       "experience": "Yıllık sektör deneyimi",
-      "sizes": "Standart & özel ölçü",
-      "delivery": "Zamanında teslimat oranı",
-      "sectors": "Hizmet verilen sektör"
+      "sizes": "Standart & özel ölçü"
     },
     "pillar1": {
       "title": "Kendi Üretim Tesisimiz",
@@ -64,25 +55,25 @@
     "pillar3": {
       "title": "Geniş Sektör Ağı",
       "text": "Kimya, petrokimya, gıda, ilaç, enerji ve su arıtma tesisleri."
-    }
+    },
+    "v_sizes": "1.500+"
   },
   "products": {
     "badge": "Ürünler",
     "title": "Ana Ürün Gruplarımız",
     "description": "Standart katalog ölçülerinden müşteriye özel imalata kadar, her uygulama için doğru PTFE çözümü.",
-    "custom_link": "Aradığınız ölçü yok mu? Özel imalat talep edin →",
-    "p1_title": "Asit ve Buhar Hattı PTFE Flanş Contaları",
-    "p1_desc": "Asit ve buhar hatları için tam sızdırmazlık sağlayan PTFE flanş contaları.",
-    "p2_title": "PTFE Burçlar ve Özel Talaşlı İmalat",
-    "p2_desc": "Müşteri teknik resmine göre özel talaşlı imalat ve burçlar.",
-    "p3_title": "Musluk ve Sıhhi Tesisat Contaları",
-    "p3_desc": "Gıda ve içme suyu uygulamaları için hijyenik sızdırmazlık.",
-    "btn_details": "Teknik Detaylar",
-    "btn_request": "Teklif İste"
+    "custom_link": "Aradığınız ölçü yok mu? Özel imalat talep edin →"
   },
   "product": {
     "btn_specs": "Teknik Detaylar",
-    "btn_quote": "Teklif İste"
+    "btn_quote": "Teklif İste",
+    "btn_page": "Detaylı İncele",
+    "specs": "Teknik Özellikler",
+    "uses": "Kullanım Alanları",
+    "info": "Teklif İçin Gerekenler",
+    "info_note": "Bu bilgileri forma yazarsanız teklifiniz daha hızlı hazırlanır.",
+    "others": "Diğer Ürünler",
+    "back": "Tüm ürünler"
   },
   "engineering": {
     "badge": "Mühendislik & Kalite",
@@ -101,15 +92,7 @@
     "step2": "Malzeme Seçimi",
     "step3": "Prototip",
     "step4": "Numune Onayı",
-    "step5": "Seri Üretim",
-    "quality_note": "Kalite yönetim sistemimiz ISO 9001 standartlarına uygun olarak yürütülmektedir."
-  },
-  "process": {
-    "title": "Teknik Resminizden Seri Üretime",
-    "step1_title": "01. Hızlı Prototipleme",
-    "step1_desc": "Özel ölçü ve teknik resme göre kısa sürede numune üretimi; DWG, DXF ve STEP dosyalarıyla doğrudan çalışma.",
-    "step2_title": "02. Tornada Hassas İmalat",
-    "step2_desc": "Torna tezgahlarımızda PTFE çubuk ve borulardan tekrarlanabilir, çapaksız ve dar toleranslı parça üretimi."
+    "step5": "Seri Üretim"
   },
   "contact": {
     "badge": "Teklif & İletişim",
@@ -120,9 +103,10 @@
     "hours": "Çalışma Saatleri",
     "address": "Adres",
     "info_title": "İletişim Bilgileri",
-    "urgent_note": "Acil arıza ve duruş durumlarında telefonla ulaşarak öncelikli üretim talep edebilirsiniz."
+    "urgent_note": "Acil arıza ve duruş durumlarında telefonla ulaşarak öncelikli üretim talep edebilirsiniz.",
+    "map": "Haritada aç"
   },
- "rfq": {
+  "rfq": {
     "success_title": "Talebiniz iletildi",
     "name": "Ad Soyad",
     "name_placeholder": "Adınız Soyadınız",
@@ -136,14 +120,18 @@
     "message": "Mesaj / Teknik Çizim Notu",
     "message_placeholder": "Ölçüler (DN, iç/dış çap, kalınlık), adet, çalışma sıcaklığı, basınç ve akışkan bilgisi...",
     "privacy_note": "Bilgileriniz yalnızca teklif hazırlamak için kullanılır.",
-    "submit_btn": "Teklif Talep Et"
+    "submit_btn": "Teklif Talep Et",
+    "file": "Teknik Çizim (isteğe bağlı)",
+    "file_hint": "PDF, DWG, DXF, STEP, JPG veya PNG, en fazla 3 MB",
+    "kvkk_link": "KVKK Aydınlatma Metni",
+    "fallback_btn": "E-posta ile gönder",
+    "phone_placeholder": "+90 5XX XXX XX XX"
   },
   "footer": {
     "description": "Yüksek performanslı PTFE contalar, burçlar ve özel sızdırmazlık çözümleri.",
     "quick_links": "Hızlı Bağlantılar",
     "products": "Ürünler",
-    "quality_contact": "Kalite & İletişim",
-    "iso": "ISO 9001 Kalite Yönetim Sistemi",
+    "quality_contact": "İletişim",
     "rights": "© 2026 Macroplast Hazar. Tüm hakları saklıdır.",
     "privacy": "Gizlilik Politikası",
     "kvkk": "KVKK Aydınlatma Metni"

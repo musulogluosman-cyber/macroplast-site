@@ -1,12 +1,18 @@
+'use client'
+
+import Link from 'next/link'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/app/LanguageContext'
+import { paths } from '@/lib/site-data'
 
 // The source PNG is a 200x200 square with padding; the emblem sits roughly in the 63–137 x 40–114 box.
 const EMBLEM_SIZE = 44
 const SCALE = EMBLEM_SIZE / 74
 
 export function Logo({ className, inverted = false }: { className?: string; inverted?: boolean }) {
+  const { lang, t } = useLanguage()
   return (
-    <a href="#anasayfa" className={cn('flex items-center gap-2.5', className)} aria-label="Macroplast Hazar – Ana Sayfa">
+    <Link href={paths[lang].home} className={cn('flex items-center gap-2.5', className)} aria-label={`Macroplast Hazar – ${t('nav.home')}`}>
       <span
         className="relative shrink-0 overflow-hidden"
         style={{ width: EMBLEM_SIZE, height: EMBLEM_SIZE }}
@@ -41,6 +47,6 @@ export function Logo({ className, inverted = false }: { className?: string; inve
           <span className="h-px flex-1 bg-current" />
         </span>
       </span>
-    </a>
+    </Link>
   )
 }

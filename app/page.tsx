@@ -1,23 +1,15 @@
-import { SiteHeader } from '@/components/site/site-header'
-import { Hero } from '@/components/site/hero'
-import { About } from '@/components/site/about'
-import { Products } from '@/components/site/products'
-import { Engineering } from '@/components/site/engineering'
-import { Contact } from '@/components/site/contact'
-import { SiteFooter } from '@/components/site/site-footer'
+import { HomePage } from '@/components/site/home-page'
+import { pageMeta } from '@/lib/seo'
 
-export default function Home() {
-  return (
-    <>
-      <SiteHeader />
-      <main>
-        <Hero />
-        <About />
-        <Products />
-        <Engineering />
-        <Contact />
-      </main>
-      <SiteFooter />
-    </>
-  )
+export const metadata = pageMeta({
+  lang: 'tr',
+  title: 'Macroplast Hazar | PTFE Conta ve Endüstriyel Sızdırmazlık Çözümleri',
+  description:
+    'Yüksek sıcaklık, kimyasal direnç ve aşırı basınç gerektiren tesisler için %100 saf PTFE (Teflon) flanş contaları, burçlar ve özel sızdırmazlık çözümleri.',
+  tr: '/',
+  en: '/en',
+})
+
+export default function Page() {
+  return <HomePage lang="tr" />
 }
